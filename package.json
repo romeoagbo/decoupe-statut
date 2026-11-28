@@ -1,0 +1,22 @@
+{
+  "name": "decoupe-statut",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Découpe une vidéo en parties prêtes pour le statut WhatsApp, directement dans le navigateur.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/plan.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

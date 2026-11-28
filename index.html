@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Découpez une vidéo en parties de 60 secondes pour votre statut WhatsApp, directement sur votre téléphone." />
+    <meta name="theme-color" content="#0f3d3e" />
+    <title>Découpe Statut</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <h1>Découpe Statut</h1>
+          <p class="lede">Une vidéo longue, plusieurs statuts. Tout se passe sur votre appareil : rien n'est envoyé sur Internet.</p>
+        </div>
+      </header>
+
+      <!-- 1. Choix de la vidéo -->
+      <section class="step" id="step-file">
+        <h2><span class="num">1</span> Choisissez une vidéo</h2>
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="video/*" />
+          <strong>Touchez pour choisir une vidéo</strong>
+          <span>ou glissez-la ici · MP4, MOV, WebM…</span>
+        </label>
+        <div class="source" id="source" hidden>
+          <video id="source-video" playsinline muted preload="metadata"></video>
+          <div class="source-info">
+            <strong id="source-name"></strong>
+            <span id="source-meta"></span>
+            <button type="button" class="link" id="change">Changer de vidéo</button>
+          </div>
+        </div>
+        <p class="error" id="file-error" role="alert" hidden></p>
+      </section>
+
+      <!-- 2. Réglages -->
+      <section class="step" id="step-settings" aria-disabled="true">
+        <h2><span class="num">2</span> Réglez la découpe</h2>
+
+        <fieldset>
+          <legend>Durée maximale par partie</legend>
+          <div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="len" value="15" /> 15 s</label>
+            <label class="chip"><input type="radio" name="len" value="30" /> 30 s</label>
+            <label class="chip"><input type="radio" name="len" value="60" checked /> 60 s</label>
+            <label class="chip"><input type="radio" name="len" value="custom" /> Autre</label>
+            <label class="custom" id="custom-wrap" hidden>
+              <input type="number" id="custom-len" min="3" max="600" step="1" value="45" inputmode="numeric" /> s
+            </label>
+          </div>
+          <p class="hint">Un statut WhatsApp accepte jusqu'à 60 secondes de vidéo.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Répartition</legend>
+          <label class="switch">
+            <input type="checkbox" id="equal" checked />
+            <span>Parties de même durée</span>
+          </label>
+          <p class="hint" id="equal-hint"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Méthode</legend>
+          <div class="modes">
+            <label class="mode">
+              <input type="radio" name="mode" value="precis" checked />
+              <span><strong>Précise</strong> Coupes exactes, jamais au-delà de la limite. Réencode la vidéo : compter 1 à 2 fois sa durée.</span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="mode" value="rapide" />
+              <span><strong>Rapide</strong> Quelques secondes, qualité d'origine. Les coupes tombent sur les images clés, à une ou deux secondes près.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="plan" id="plan" aria-live="polite">
+          <div class="statusbar" id="statusbar"></div>
+          <p id="plan-text">Choisissez une vidéo pour voir les parties.</p>
+        </div>
+
+        <button type="button" class="primary" id="go" disabled>Découper la vidéo</button>
+      </section>
+
+      <!-- 3. Progression et résultats -->
+      <section class="step" id="step-progress" hidden>
+        <h2 id="progress-title">Préparation…</h2>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <p class="hint" id="progress-hint">Gardez cette page ouverte pendant la découpe.</p>
+      </section>
+
+      <section class="step" id="step-results" hidden>
+        <h2><span class="num">3</span> Publiez vos statuts</h2>
+        <p class="hint">Publiez les parties dans l'ordre : <strong>1sur…</strong> d'abord, pour que vos contacts les voient à la suite.</p>
+        <div class="share-all" id="share-all-wrap" hidden>
+          <button type="button" class="primary" id="share-all">Tout partager</button>
+          <p class="hint">Ouvre le menu de partage : choisissez WhatsApp, puis « Mon statut ».</p>
+        </div>
+        <ol class="parts" id="parts"></ol>
+        <button type="button" class="secondary" id="restart">Découper une autre vidéo</button>
+      </section>
+
+      <footer>
+        Le traitement utilise ffmpeg en WebAssembly dans votre navigateur.
+        Application indépendante, sans lien avec WhatsApp ni Meta.
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
